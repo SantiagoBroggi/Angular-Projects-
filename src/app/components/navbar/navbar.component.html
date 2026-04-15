@@ -1,0 +1,55 @@
+<nav class="navbar">
+
+  <!-- Sección derecha del navbar -->
+  <div class="navbar-left">
+    <h1 class="logo" routerLink="/">Modern Store</h1>
+  </div>
+
+  <div class="navbar-center">
+    <div class="search-wrapper">
+      <input type="text" 
+             class="search-input" 
+             placeholder="Buscar productos, marcas y más..." 
+             (input)="onSearch($event)">
+      <button class="search-btn">
+        🔍
+      </button>
+    </div>
+  </div>
+
+  <div class="navbar-right">
+    <!-- Icono del carrito -->
+    <div class="cart-container" routerLink="/cart">
+      <span class="cart-icon">🛒</span>
+      <span class="cart-badge">{{ cart.count() }}</span>
+    </div>
+    <!-- Icono de favoritos -->
+    <div class="cart-container fav-container" routerLink="/favorites" style="cursor: pointer;">
+      <span class="cart-icon">❤️</span>
+      <span class="cart-badge">{{ favorites.count() }}</span>
+    </div>
+    <!-- Botón de registro -->
+    <button class="signup-btn">Sign Up</button>
+  </div>
+  
+  
+<!-- 
+
+  <div class="cart-container">
+    <!-- Barra de búsqueda ----------------- 
+    <div class="search-box">
+      <input type="text" 
+            placeholder="Buscar productos..." 
+            (input)="onSearch($event)">
+    </div>
+    <!-- Icono del carrito ----------------- 
+    <div class="cart-container" routerLink="/cart" style="cursor: pointer;">
+      <span class="cart-icon">🛒</span>
+      <span class="cart-badge">{{ cart.count() }}</span>
+    </div>
+    <!-- Botón de registro ----------------- ----------------- 
+    <button class="signup-btn">Sign Up</button>
+  </div>-->
+
+</nav>
+

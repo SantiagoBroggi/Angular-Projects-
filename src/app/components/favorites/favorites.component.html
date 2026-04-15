@@ -1,0 +1,46 @@
+<div class="favorites-page page-container">
+
+  <div class="content-header">
+    <h2>Mis Favoritos</h2>
+    <p>{{ favoriteProducts().length }} productos guardados</p>
+  </div>
+
+  @if (favoriteProducts().length === 0) {
+    <div class="empty-favorites">
+      <p>Aún no tienes productos favoritos. ¡Vuelve a la tienda! 💔</p>
+      <button class="back-btn" routerLink="/">Volver a la tienda</button>
+    </div>
+  }
+
+  @if (favoriteProducts().length > 0) {
+    <div class="product-grid">
+      
+      @for (item of favoriteProducts(); track item.id) {
+        <div class="product-card">
+          <!-- Contenedor de imagen -->
+          <div class="product-img-container">
+            <button class="favorite-btn favorited" (click)="favorites.toggleFavorite(item.id)">
+              ♥️
+            </button>
+            <a [routerLink]="['/product', item.id]" style="cursor: pointer;">
+              <img [src]="item.image" class="product-img">
+            </a>
+          </div>
+          
+          <!-- Información del producto -->
+          <div class="product-info">
+            <h3 class="product-title">{{ item.title }}</h3>
+            <div class="price-action-row">
+              <span class="product-price">${{ item.price }}</span>
+              <button class="add-btn" (click)="cart.addToCart(item)">
+                🛒 Add
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+
+    </div>
+  }
+
+</div>

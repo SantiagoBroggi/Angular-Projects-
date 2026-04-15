@@ -1,0 +1,30 @@
+@if (product) {
+  <div class="detail-container">
+    
+    <div class="left-column">
+      <img [src]="product.image" class="main-image" [alt]="product.title">
+    </div>
+
+    <div class="right-column">
+      <div class="info-box">
+        <p class="condition">Nuevo | +10mil vendidos</p>
+        
+        <h1 class="title">{{ product.title }}</h1>
+        
+        <div class="rating">⭐⭐⭐⭐⭐ (17081)</div>
+        
+        <p class="price">${{ product.price }}</p>
+        <p class="installments">en 6 cuotas sin interés</p>
+        
+        <div class="shipping">
+          <span class="truck">🚚</span> Llega gratis mañana
+        </div>
+
+        <button class="buy-btn" (click)="cart.addToCart(product)">
+          Agregar al carrito
+        </button>
+      </div>
+    </div>
+
+  </div>
+}

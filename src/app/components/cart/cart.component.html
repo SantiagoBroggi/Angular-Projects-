@@ -1,0 +1,32 @@
+<div class="cart-page">
+  <h2 class="cart-title">Tu Carrito</h2>
+
+  @if (cart.count() === 0) {
+    <div class="empty-cart">
+      <p>¡Tu carrito está muy triste y vacío! 😢</p>
+      <button class="back-btn" routerLink="/">Volver a la tienda</button>
+    </div>
+  }
+
+  @if (cart.count() > 0) {
+    <div class="cart-list">
+      @for (item of cart.items(); track item.id) {
+        <div class="cart-item">
+          <img [src]="item.image" class="item-img">
+          <div class="item-details">
+            <h3>{{ item.title }}</h3>
+            <p class="item-price">${{ item.price }}</p>
+          </div>
+          <button class="delete-btn" (click)="cart.removeFromCart(item.id)">
+            ❌ Quitar
+          </button>
+        </div>
+      }
+    </div>
+
+    <div class="cart-summary">
+      <h3>Total a pagar: <span class="total-price">${{ cart.totalPrice() }}</span></h3>
+      <button class="checkout-btn">Proceder al pago</button>
+    </div>
+  }
+</div>

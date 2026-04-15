@@ -1,0 +1,11 @@
+<!-- Este es el menú lateral que muestra las categorías de productos -->
+<aside class="sidebar">
+  <h2 class="sidebar-title">Categories</h2>
+  <ul class="category-list">
+    <li [class.active]="cart.selectedCategory() === 'All'" (click)="cart.setCategory('All')">All</li>
+    <li [class.active]="cart.selectedCategory() === 'Electronics'" (click)="cart.setCategory('Electronics')">Electronics</li>
+    <li [class.active]="cart.selectedCategory() === 'Clothing'" (click)="cart.setCategory('Clothing')">Clothing</li>
+    <li [class.active]="cart.selectedCategory() === 'Accessories'" (click)="cart.setCategory('Accessories')">Accessories</li>
+    <li [class.active]="cart.selectedCategory() === 'Home'" (click)="cart.setCategory('Home')">Home</li>
+  </ul>
+</aside>

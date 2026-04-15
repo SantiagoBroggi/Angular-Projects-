@@ -1,0 +1,175 @@
+/* 1. ESTRUCTURA PRINCIPAL DIVIDIDA EN DOS */
+.page-container {
+  display: flex;
+  margin: 0 auto;
+  padding: 30px 20px;
+  gap: 40px; /* Espacio entre el menú lateral y los productos */
+  align-items: flex-start;
+}
+
+/* 3. CONTENIDO PRINCIPAL Y CUADRÍCULA */
+.main-content {
+  flex: 1; /* Ocupa todo el espacio restante a la derecha */
+}
+
+.content-header {
+  margin-bottom: 20px;
+}
+
+.content-header h2 {
+  font-size: 1.8rem;
+  margin: 0 0 5px 0;
+  color: #111;
+}
+
+.content-header p {
+  color: #6b7280;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* 4. EL NUEVO ESTILO DE LAS TARJETAS */
+.product-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px; /* Bordes menos redondos, más serios */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s;
+}
+
+.product-card:hover {
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.product-img-container {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  padding: 0px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: #9ca3af;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.favorite-btn:hover {
+  color: #ef4444; /* Se pone rojo al pasar el mouse */
+}
+
+/* El estilo cuando está pintado */
+.favorite-btn.favorited {
+  color: #ef4444; /* Rojo vibrante */
+  border-color: #ef4444;
+}
+
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.product-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-align: left; /* Todo alineado a la izquierda */
+}
+
+.product-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #111;
+  margin: 0 0 8px 0;
+}
+
+.product-desc {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin: 0 0 12px 0;
+  line-height: 1.4;
+}
+
+.product-rating {
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+}
+
+.rating-count {
+  color: #6b7280;
+}
+
+.stock-status {
+  color: #10b981; /* Verde "In Stock" */
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0 0 15px 0;
+}
+
+/* Fila para el precio y el botón juntos */
+.price-action-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto; /* Empuja esto al fondo de la tarjeta */
+}
+
+.product-price {
+  color: #111;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.add-btn {
+  background: #0066cc;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.2s ease;
+}
+
+.add-btn:hover {
+  background: #0052a3;
+}
+
+.sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  
+  /* --- LA MAGIA EMPIEZA AQUÍ --- */
+  position: sticky;
+  top: 20px; /* La distancia que mantendrá con el techo de la pantalla al bajar */
+  
+  /* Hacemos que ocupe el alto de la pantalla (restando un poco de margen) */
+  height: calc(100vh - 40px); 
+  
+  /* Si algún día agregas 50 categorías, esto le da su propia barrita de scroll al menú */
+  overflow-y: auto; 
+}

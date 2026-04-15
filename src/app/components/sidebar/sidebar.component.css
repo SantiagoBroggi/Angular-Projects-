@@ -1,0 +1,47 @@
+/* 2. MENÚ LATERAL (SIDEBAR) */
+.sidebar {
+  width: 250px;
+  flex-shrink: 0; /* Parar que el menú se aplaste si la pantalla es pequeña */
+  position: sticky; /* Para hacer que el menú se mantenga fijo al bajar */
+  top: 20px; /* La distancia que mantendrá con el techo de la pantalla al bajar */
+  height: calc(100vh - 40px); /* Hacemos que ocupe el alto de la pantalla (restando un poco de margen) */
+  overflow-y: auto; /* Si algún día agregas 50 categorías, esto le da su propia barrita de scroll al menú */
+  background-color: #e2e2e2b6;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-title {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: #111;
+  border-bottom: 1px solid #ffffff;
+  padding-bottom: 10px;
+  text-align:center;
+}
+
+.category-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.category-list li {
+  padding: 12px 15px;
+  margin-bottom: 5px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #4b5563;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.category-list li:hover {
+  background-color: #f3f4f6;
+}
+
+.category-list li.active {
+  background-color: #0066cc; /* El azul del ejemplo */
+  color: white;
+}

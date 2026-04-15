@@ -1,0 +1,28 @@
+.toast-notification {
+  position: fixed; /* Se queda fijo en la pantalla aunque bajes o subas */
+  bottom: 30px;
+  right: 30px;
+  background-color: #10b981; /* Un color verde de éxito muy bonito */
+  color: white;
+  padding: 15px 25px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4); /* Sombra verde */
+  font-weight: bold;
+  font-size: 1.1rem;
+  z-index: 1000; /* Asegura que siempre esté por encima de todo */
+  
+  /* Esto hace que el cartel entre deslizándose desde la derecha */
+  animation: slideIn 0.3s ease-out; 
+}
+
+/* Las instrucciones de la animación */
+@keyframes slideIn {
+  from { 
+    transform: translateX(100%); 
+    opacity: 0; 
+  }
+  to { 
+    transform: translateX(0); 
+    opacity: 1; 
+  }
+}

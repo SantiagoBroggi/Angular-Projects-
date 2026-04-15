@@ -1,0 +1,56 @@
+<div class="page-container">
+  
+  <app-sidebar></app-sidebar>
+
+  <main class="main-content">
+    
+    <div class="content-header">
+      <h2>{{ cart.selectedCategory() }}</h2> 
+      <p>{{ filteredProducts().length }} products found</p>
+    </div>
+
+    <!-- Sección de Productos -->
+    <div class="product-grid">
+      @for (item of filteredProducts(); track item.id) {
+        
+        <div class="product-card">
+
+          <!-- Botón de Favoritos -->
+          <div class="product-img-container">
+            <button class="favorite-btn" 
+                    [class.favorited]="favorites.isFavorite(item.id)"
+                    (click)="favorites.toggleFavorite(item.id)">
+              {{ favorites.isFavorite(item.id) ? '♥️' : '♡' }}
+            </button>
+            <a [routerLink]="['/product', item.id]" style="cursor: pointer;">
+              <img [src]="item.image" class="product-img">
+            </a>
+          </div>
+          
+          <!-- Información del Producto -->
+          <div class="product-info">
+
+            <h3 class="product-title">{{ item.title }}</h3>
+            <p class="product-desc">Premium quality product with excellent features.</p>
+            
+            <div class="product-rating">
+              ⭐⭐⭐⭐⭐ <span class="rating-count">(5)</span>
+            </div>
+            <p class="stock-status">In Stock</p>
+            
+            <div class="price-action-row">
+              <span class="product-price">${{ item.price }}</span>
+              <button class="add-btn" (click)="cart.addToCart(item)">
+                🛒 Add to Cart
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+      }
+    </div>
+    
+  </main>
+
+</div>
